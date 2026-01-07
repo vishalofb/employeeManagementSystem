@@ -4,21 +4,36 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.elasticsearch.annotations.Document;
 import org.springframework.data.elasticsearch.annotations.Field;
 import org.springframework.data.elasticsearch.annotations.FieldType;
+import org.springframework.data.elasticsearch.annotations.Setting;
 
 @Document(indexName = "employee_index")
+@Setting(settingPath = "es-settings.json")
 public class EmployeeDocument {
 
     @Id
     private String id;
 
-    @Field(type = FieldType.Text, name = "ename")
+    @Field(
+            type = FieldType.Text,
+            analyzer = "ngram_analyzer",
+            searchAnalyzer = "search_analyzer"
+    )
     private String ename;
 
-    @Field(type = FieldType.Text, name = "email")
+    @Field(type = FieldType.Keyword)
     private String email;
 
-    @Field(type = FieldType.Text, name = "dname")
+    @Field(
+            type = FieldType.Text,
+            analyzer = "ngram_analyzer",
+            searchAnalyzer = "search_analyzer"
+    )
     private String dname;
+
+    @Field(type = FieldType.Long)
+    private Long did;
+
+    // getters and setters
 
     public String getId() {
         return id;
@@ -50,5 +65,13 @@ public class EmployeeDocument {
 
     public void setDname(String dname) {
         this.dname = dname;
+    }
+
+    public Long getDid() {
+        return did;
+    }
+
+    public void setDid(Long did) {
+        this.did = did;
     }
 }

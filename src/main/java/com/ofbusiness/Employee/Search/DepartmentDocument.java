@@ -7,25 +7,27 @@ import org.springframework.data.elasticsearch.annotations.FieldType;
 import org.springframework.data.elasticsearch.annotations.Setting;
 
 @Document(indexName = "department_index")
-@Setting(settingPath = "/ElasticSearch/department-settings.json")
+@Setting(settingPath = "es-settings.json")
 public class DepartmentDocument {
 
     @Id
-    private String id;
+    private Long did;
 
     @Field(
             type = FieldType.Text,
-            analyzer = "edge_ngram_analyzer",
+            analyzer = "ngram_analyzer",
             searchAnalyzer = "search_analyzer"
     )
     private String dname;
 
-    public String getId() {
-        return id;
+    // getters and setters
+
+    public Long getDid() {
+        return did;
     }
 
-    public void setId(String id) {
-        this.id = id;
+    public void setDid(Long did) {
+        this.did = did;
     }
 
     public String getDname() {

@@ -16,23 +16,23 @@ public class EmployeeController {
     private EmployeeService employeeService;
 
     // CREATE EMPLOYEE
-    @PostMapping("/create")
+    @PostMapping
     public EmployeeResponse createEmployee(@RequestBody EmployeeRequest request) {
         return employeeService.createEmployee(request);
     }
 
     // GET EMPLOYEE BY ID
-    @GetMapping("id/{eid}")
+    @GetMapping("/{eid}")
     public EmployeeResponse getEmployeeById(@PathVariable Long eid) {
         return employeeService.getEmployeeById(eid);
     }
 
-    @GetMapping("did/{did}")
+    @GetMapping("/dept/{did}")
     public List<EmployeeResponse> getEmployeeByDid(@PathVariable Long did) {
         return employeeService.getEmployeesByDid(did);
     }
 
-    @GetMapping("/dname/{dname}")
+    @GetMapping("/dept-name/{dname}")
     public List<EmployeeResponse> getEmployeesByDepartmentName(
             @PathVariable String dname) {
 

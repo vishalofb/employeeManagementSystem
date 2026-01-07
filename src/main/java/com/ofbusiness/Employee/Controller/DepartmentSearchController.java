@@ -1,5 +1,6 @@
 package com.ofbusiness.Employee.Controller;
 
+import com.ofbusiness.Employee.DTO.EmployeeResponse;
 import com.ofbusiness.Employee.Search.DepartmentDocument;
 import com.ofbusiness.Employee.Services.DepartmentSearchService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,11 +20,12 @@ public class DepartmentSearchController {
 
     @GetMapping("/name/{q}")
     public List<DepartmentDocument> searchDepartmentByName(@PathVariable String q) {
-//        return searchService.searchByNameFuzzy(q);
-        System.out.println("this is q "+q);
         return searchService.searchByName(q);
     }
 
-
+    @GetMapping("/employees/{deptName}")
+    public List<EmployeeResponse> searchEmployeesByDepartmentName(@PathVariable String deptName) {
+        return searchService.searchEmployeesByDepartment(deptName);
+    }
 
 }

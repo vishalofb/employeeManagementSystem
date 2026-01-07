@@ -1,6 +1,6 @@
 package com.ofbusiness.Employee.Entity;
 
-import jakarta.persistence.*;
+import javax.persistence.*;
 
 @Entity
 @Table(name = "employee")

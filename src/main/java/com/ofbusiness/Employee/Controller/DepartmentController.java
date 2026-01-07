@@ -1,5 +1,6 @@
 package com.ofbusiness.Employee.Controller;
 
+import com.ofbusiness.Employee.Services.EmployeeSearchService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,7 +18,7 @@ public class DepartmentController {
     private DepartmentService departmentService;
 
     // CREATE
-    @PostMapping("/post-department")
+    @PostMapping
     public DepartmentResponse createDepartment(
             @RequestBody DepartmentRequest request) {
 
@@ -25,18 +26,16 @@ public class DepartmentController {
     }
 
     // GET ALL
-    @GetMapping("/get-departments")
+    @GetMapping
     public List<DepartmentResponse> getAllDepartments() {
         return departmentService.getAllDepartments();
     }
 
     // GET BY ID
-    @GetMapping("/get-departments/{id}")
+    @GetMapping("/{id}")
     public DepartmentResponse getDepartmentById(@PathVariable Long id) {
         return departmentService.getDepartmentById(id);
     }
-
-
 
     @PostMapping("/sync")
     public String syncData() {

@@ -6,7 +6,6 @@ import com.ofbusiness.Employee.Services.EmployeeSearchService;
 import com.ofbusiness.Employee.Search.EmployeeDocument;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController
@@ -18,9 +17,11 @@ public class EmployeeSearchController {
 
     @Autowired
     private DepartmentSearchService departmentSearchService;
+    @Autowired
+    private EmployeeSearchService employeeSearchService;
 
     @GetMapping("/name/{q}")
-    public List<EmployeeDocument> searchEmployeeByName(
+    public List<EmployeeResponse> searchEmployeeByName(
             @PathVariable String q) {
 
         return searchService.searchByNameFuzzy(q);
@@ -29,10 +30,9 @@ public class EmployeeSearchController {
     @GetMapping("/dname/{q}")
     public List<EmployeeResponse> searchEmployeesByDepartmentName(@PathVariable String q) {
         System.out.println("tis is q "+q);
-        return departmentSearchService.searchEmployeesByDepartmentName(q);
+//        return departmentSearchService.searchEmployeesByDepartment(q);
+        return employeeSearchService.searchEmployeesByDepartment(q);
     }
-
-
 
 
 }
